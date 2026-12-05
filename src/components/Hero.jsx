@@ -166,7 +166,7 @@ export default function Hero() {
             <div className="rider">
               <img
                 className="sc hero-stage-scooter-img"
-                src="/assets/hero/hero-scooter.png"
+                src="/assets/hero/hero-scooter.png?v=3"
                 alt="SancharSathi Electric Scooter"
                 data-testid="hero-scooter-image"
               />

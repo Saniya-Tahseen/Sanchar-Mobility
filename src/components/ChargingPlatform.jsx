@@ -46,7 +46,7 @@ export default function ChargingPlatform() {
                 </a>
               </div>
               <div>
-                <a href="https://wa.me/91?text=Hi%2C%20I%20would%20like%20to%20explore%20SancharSathi%20charging%20stations"
+                <a href="https://wa.me/916305546723?text=Hi%2C%20I%20would%20like%20to%20explore%20SancharSathi%20charging%20stations"
                   target="_blank" rel="noopener noreferrer" className="charging-cta-btn"
                   data-testid="explore-charging-cta">
                   Explore Charging

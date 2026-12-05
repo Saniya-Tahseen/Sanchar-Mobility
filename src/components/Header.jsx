@@ -1,16 +1,73 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-export default function Header({ currentPage = 'home', onNavigate }) {
+const NAV_ITEMS = [
+  { id: 'top', label: 'Home', testId: 'nav-home' },
+  { id: 'fleet', label: 'Our Fleet', testId: 'nav-business' },
+  { id: 'why', label: 'About Us', testId: 'nav-about' },
+  { id: 'services', label: 'Services', testId: 'nav-services' },
+  { id: 'contact', label: 'Contact Us', testId: 'nav-contact' },
+];
+
+export default function Header({ onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('top');
 
-  const handleNav = (page, sectionId = null) => {
+  useEffect(() => {
+    let rafId = null;
+
+    const updateActiveSection = () => {
+      rafId = null;
+      const doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 40) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const triggerOffset = Math.min(200, Math.max(120, window.innerHeight * 0.25));
+      let current = 'top';
+
+      for (const item of NAV_ITEMS) {
+        if (item.id === 'top') continue;
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= triggerOffset) {
+          current = item.id;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', updateActiveSection);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
+
+  const handleNav = (target, sectionId = null) => {
+    const id = sectionId || target;
+    setActiveSection(id === 'home' ? 'top' : id);
     if (onNavigate) {
-      onNavigate(page, sectionId);
-    } else if (sectionId) {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      onNavigate(target, sectionId);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'home' || id === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
     }
     setMobileOpen(false);
   };
@@ -21,7 +78,7 @@ export default function Header({ currentPage = 'home', onNavigate }) {
         <button
           className="brand brand-nav-logo"
           data-testid="nav-brand"
-          onClick={() => handleNav('home')}
+          onClick={() => handleNav('top')}
           aria-label="Sanchari - Ride Smart. Ride Electric."
         >
           <img
@@ -32,34 +89,16 @@ export default function Header({ currentPage = 'home', onNavigate }) {
         </button>
 
         <div className={`nav-links ${mobileOpen ? 'open' : ''}`}>
-          <button
-            className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
-            data-testid="nav-home"
-            onClick={() => handleNav('home')}
-          >
-            Home
-          </button>
-          <button
-            className="nav-link"
-            data-testid="nav-business"
-            onClick={() => handleNav('home', 'business')}
-          >
-            For Business
-          </button>
-          <button
-            className="nav-link"
-            data-testid="nav-about"
-            onClick={() => handleNav('home', 'about')}
-          >
-            About Us
-          </button>
-          <button
-            className={`nav-link ${currentPage === 'services' ? 'active' : ''}`}
-            data-testid="nav-services"
-            onClick={() => handleNav('services')}
-          >
-            Services
-          </button>
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+              data-testid={item.testId}
+              onClick={() => handleNav(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
         <div className="nav-right">

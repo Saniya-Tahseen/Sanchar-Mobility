@@ -23,7 +23,7 @@ export default function FloatingActions() {
   return (
     <div className="floating-actions">
       <a
-        href="https://wa.me/91?text=Hi%20SancharSathi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20EV%20rentals%20and%20services."
+        href="https://wa.me/918985518855?text=Hi%20SancharSathi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20EV%20rentals%20and%20services."
         target="_blank"
         rel="noopener noreferrer"
         className="float-btn float-btn-app"

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 
-// Webhook / Google Apps Script Web App endpoint URL
-// Can be configured in .env as VITE_CONTACT_FORM_ENDPOINT or set directly here
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_FORM_ENDPOINT || '';
+// Connected Google Apps Script Web App endpoint URL
+const CONTACT_ENDPOINT =
+  import.meta.env.VITE_CONTACT_FORM_ENDPOINT ||
+  'https://script.google.com/macros/s/AKfycbzvft9oK8nFRctpavKZqv64e29e_XKyiqwSO2pEpZYl5uG8S4EzDwtpXvWy3UfsBY--/exec';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -20,7 +21,8 @@ export default function Contact() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const nextValue = name === 'phone' ? value.replace(/\D/g, '').slice(0, 10) : value;
+    setFormData((prev) => ({ ...prev, [name]: nextValue }));
     if (status.error) {
       setStatus((prev) => ({ ...prev, error: null }));
     }
@@ -33,46 +35,43 @@ export default function Contact() {
       return;
     }
 
+    if (!/^\d{10}$/.test(formData.phone.trim())) {
+      setStatus({
+        submitting: false,
+        submitted: false,
+        error: 'Please enter a valid 10-digit mobile number.',
+      });
+      return;
+    }
+
     setStatus({ submitting: true, submitted: false, error: null });
 
-    const submissionData = {
-      timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-      name: formData.name.trim(),
-      email: formData.email.trim(),
-      phone: formData.phone.trim(),
-      message: formData.message.trim(),
-    };
+    try {
+      const params = new URLSearchParams({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        message: formData.message.trim(),
+      });
 
-    if (CONTACT_ENDPOINT) {
-      try {
-        const payload = new FormData();
-        Object.entries(submissionData).forEach(([key, val]) => {
-          payload.append(key, val);
-        });
+      await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: params.toString(),
+        mode: 'no-cors',
+      });
 
-        await fetch(CONTACT_ENDPOINT, {
-          method: 'POST',
-          body: payload,
-          mode: 'no-cors',
-        });
-
-        setStatus({ submitting: false, submitted: true, error: null });
-        setFormData({ name: '', email: '', phone: '', message: '' });
-      } catch (err) {
-        console.error('Contact form submission error:', err);
-        setStatus({
-          submitting: false,
-          submitted: false,
-          error: 'Failed to send message. Please try again or contact us directly at info@sanchari.com.',
-        });
-      }
-    } else {
-      // Log submission for verification while endpoint is awaiting configuration
-      console.log('Contact form submitted payload:', submissionData);
-      setTimeout(() => {
-        setStatus({ submitting: false, submitted: true, error: null });
-        setFormData({ name: '', email: '', phone: '', message: '' });
-      }, 600);
+      setStatus({ submitting: false, submitted: true, error: null });
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    } catch (err) {
+      console.error('Contact form submission error:', err);
+      setStatus({
+        submitting: false,
+        submitted: false,
+        error: 'Failed to send message. Please try again or reach out directly to info@sanchari.com.',
+      });
     }
   };
 
@@ -125,7 +124,7 @@ export default function Contact() {
             </div>
             <h3 style={{ margin: '0 0 10px', fontSize: '22px', color: '#0f172a' }}>Thank you!</h3>
             <p style={{ margin: '0 auto 24px', color: '#475569', fontSize: '14px', lineHeight: '1.6', maxWidth: '320px' }}>
-              Your message has been received. Our team will get in touch with you shortly.
+              Your message has been received and saved. Our team will get in touch with you shortly.
             </p>
             <button
               type="button"
@@ -164,6 +163,11 @@ export default function Contact() {
               placeholder="Phone"
               data-testid="contact-phone-input"
               type="tel"
+              inputMode="numeric"
+              pattern="[0-9]{10}"
+              minLength={10}
+              maxLength={10}
+              title="Please enter a valid 10-digit mobile number"
               value={formData.phone}
               onChange={handleChange}
               disabled={status.submitting}

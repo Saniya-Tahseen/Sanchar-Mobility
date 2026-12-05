@@ -1,14 +1,17 @@
 import React from 'react';
 
 export default function Footer({ onNavigate }) {
-  const handleNav = (page, sectionId = null) => {
+  const handleNav = (target, sectionId = null) => {
     if (onNavigate) {
-      onNavigate(page, sectionId);
-    } else if (sectionId) {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      onNavigate(target, sectionId);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const id = sectionId || target;
+      if (id === 'home' || id === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -18,37 +21,28 @@ export default function Footer({ onNavigate }) {
         <button
           className="brand"
           data-testid="footer-brand"
-          onClick={() => handleNav('home')}
+          onClick={() => handleNav('top')}
           aria-label="Sanchari Home"
         >
           <span className="brand-mark">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="lucide lucide-zap"
+            <img
+              src="/assets/brand/sanchari-emblem.png"
+              alt=""
               aria-hidden="true"
-            >
-              <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
-            </svg>
+              className="footer-brand-emblem"
+            />
           </span>
           Sanchari<span></span>
         </button>
         <p>Electrifying every mile.</p>
         <div className="footer-links">
-          <button data-testid="footer-why" onClick={() => handleNav('home', 'why-us')}>
+          <button data-testid="footer-why" onClick={() => handleNav('why')}>
             Why Sanchari
           </button>
           <button data-testid="footer-services" onClick={() => handleNav('services')}>
             Services
           </button>
-          <button data-testid="footer-contact" onClick={() => handleNav('home', 'contact')}>
+          <button data-testid="footer-contact" onClick={() => handleNav('contact')}>
             Contact
           </button>
         </div>

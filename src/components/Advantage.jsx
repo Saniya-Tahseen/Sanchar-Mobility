@@ -6,8 +6,8 @@ export default function Advantage() {
       <div className="advantage-container">
         <div className="advantage-seamless-wrap">
           <img
-            src="/assets/services/bijliride-advantage-transparent.png"
-            alt="The Bijliride Advantage - Flexible EV rentals with battery support, service assistance, and smart mobility access, Built to keep riders and businesses moving"
+            src="/assets/services/sanchari-advantage.png?v=2"
+            alt="The Sanchari Advantage - Flexible EV rentals with battery support, service assistance, and smart mobility access, Built to keep riders and businesses moving"
             className="advantage-seamless-img"
             loading="eager"
           />

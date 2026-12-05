@@ -5068,7 +5068,8 @@ h2 span {
   background: linear-gradient(135deg, #07222b 0%, #0c333f 50%, #061d24 100%);
   color: #fff;
   padding: 110px 0;
-  border-top: 1px solid rgba(14, 165, 233, 0.15)
+  border-top: 1px solid rgba(14, 165, 233, 0.15);
+  scroll-margin-top: 80px;
 }
 
 .contact-grid {
@@ -5153,6 +5154,19 @@ footer {
 .footer-inner .brand {
   color: white;
   font-size: 20px
+}
+
+.footer-inner .brand-mark {
+  background: #ffffff;
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.footer-brand-emblem {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .footer-inner p {
@@ -7847,13 +7861,12 @@ footer {
 
 .advantage-seamless-img {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1060px;
   height: auto;
   display: block;
   object-fit: contain;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
+  border-radius: 20px;
+  filter: drop-shadow(0 14px 32px rgba(0, 180, 216, 0.1));
 }
 
 .services-page-wrap .services-section {
@@ -8280,6 +8293,243 @@ footer {
   display: block;
 }
 
+/* Expanded Service Details Panel (Pop-up below Detail Panel on View Details click) */
+.service-expanded-container {
+  width: 100%;
+  margin-top: 28px;
+  scroll-margin-top: 90px;
+  animation: serviceExpandedIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes serviceExpandedIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service-expanded-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(186, 230, 253, 0.7);
+  border-radius: 26px;
+  padding: 36px 40px;
+  box-shadow: 0 20px 48px -12px rgba(12, 74, 96, 0.08);
+}
+
+.service-expanded-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.service-expanded-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.service-expanded-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0f7fc;
+  color: #0891b2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.service-expanded-eyebrow {
+  font-family: Outfit, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 3px;
+}
+
+.service-expanded-title {
+  font-family: Outfit, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.service-expanded-hide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-family: Outfit, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.service-expanded-hide-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.service-expanded-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.service-expanded-highlight-card {
+  background: #effaff;
+  border: 1px solid #d7eff7;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.expanded-highlight-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  color: #0891b2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.08);
+}
+
+.expanded-highlight-eyebrow {
+  font-family: Outfit, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
+.expanded-highlight-title {
+  font-family: Outfit, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.expanded-highlight-desc {
+  font-family: Outfit, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.service-expanded-section {
+  margin-top: 26px;
+}
+
+.service-expanded-section-label {
+  font-family: Outfit, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.service-expanded-fits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.service-expanded-fit-card {
+  background: #ffffff;
+  border: 1px solid #edf2f7;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.expanded-fit-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.expanded-fit-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22d3ee;
+  flex-shrink: 0;
+}
+
+.expanded-fit-title {
+  font-family: Outfit, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.expanded-fit-desc {
+  font-family: Outfit, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #64748b;
+  margin: 0;
+}
+
+.service-expanded-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-expanded-faq-card {
+  background: #f4fafe;
+  border: 1px solid #e1f1fa;
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+
+.expanded-faq-question {
+  font-family: Outfit, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+
+.expanded-faq-answer {
+  font-family: Outfit, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+  padding-left: 16px;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 992px) {
   .services-buttons-grid {
@@ -8290,6 +8540,11 @@ footer {
     grid-template-columns: 1fr;
     gap: 32px;
     padding: 32px;
+  }
+
+  .service-expanded-highlights-grid,
+  .service-expanded-fits-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -8306,6 +8561,15 @@ footer {
 
   .service-detail-card {
     padding: 24px 18px;
+  }
+
+  .service-expanded-card {
+    padding: 24px 18px;
+  }
+
+  .service-expanded-highlights-grid,
+  .service-expanded-fits-grid {
+    grid-template-columns: 1fr;
   }
 
   .service-detail-main-title {
